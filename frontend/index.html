@@ -8,14 +8,25 @@
 </head>
 <body>
 
-    <div class="container">
-        <h1>Student Management System</h1>
-        <p>Manage your students easily with secure login!</p>
-        <div class="btn-group">
-            <button onclick="window.location.href='login.html'">Login</button>
-            <button onclick="window.location.href='signup.html'">Register</button>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">Student Portal</div>
+        <div class="nav-right">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <button class="btn-outline" onclick="window.location.href='login.html'">Sign In</button>
+            <button class="btn-filled" onclick="window.location.href='signup.html'">Sign Up</button>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <div class="hero" id="home">
+        <div class="welcome-card">
+            <h1>Welcome to Student Portal</h1>
+            <p>A secure Student Management System using JWT Authentication. Login to manage your students easily!</p>
+            <div class="btn-group">
+                <button onclick="window.location.href='login.html'">Get Started</button>
+            </div>
         </div>
     </div>
-
-</body>
-</html>
