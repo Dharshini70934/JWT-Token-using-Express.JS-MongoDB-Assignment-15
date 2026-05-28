@@ -9,6 +9,12 @@ router.get("/", async (req, res) => {
     res.json(students);
 });
 
+// GET single student by ID
+router.get("/:id", async (req, res) => {
+    const student = await Student.findById(req.params.id);
+    res.json(student);
+});
+
 // POST add student
 router.post("/", async (req, res) => {
     const student = new Student(req.body);

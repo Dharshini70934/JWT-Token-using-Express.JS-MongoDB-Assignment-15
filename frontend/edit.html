@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Edit Student</h2>
+        <form id="editForm">
+            <input type="text" id="name" placeholder="Enter Name" required />
+            <input type="number" id="age" placeholder="Enter Age" required />
+            <input type="email" id="email" placeholder="Enter Email" required />
+            <button type="submit">Update Student</button>
+            <button type="button" onclick="window.location.href='dashboard.html'">Back</button>
+        </form>
+    </div>
+
+    <script>
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            alert("Please Login First!");
+            window.location.href = "login.html";
+        }
+
+        // Get student id from URL
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        // Load existing student data
+        async function loadStudent() {
+            const res = await fetch(`/api/students/${id}`, {
+                headers: { "Authorization": token }
+            });
+
+            const student = await res.json();
+            document.getElementById("name").value = student.name;
+            document.getElementById("age").value = student.age;
+            document.getElementById("email").value = student.email;
+        }
+
+        // Update student
+        document.getElementById("editForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const age = document.getElementById("age").value;
+            const email = document.getElementById("email").value;
+
+            const res = await fetch(`/api/students/${id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": token
+                },
+                body: JSON.stringify({ name, age, email })
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                alert("Student Updated!");
+                window.location.href = "dashboard.html";
+            } else {
+                alert(data.error || "Failed to Update Student!");
+            }
+        });
+
+        loadStudent();
+    </script>
+
+</body>
+</html>

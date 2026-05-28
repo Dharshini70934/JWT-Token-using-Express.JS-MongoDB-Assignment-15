@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Add Student</h2>
+        <form id="addForm">
+            <input type="text" id="name" placeholder="Enter Name" required />
+            <input type="number" id="age" placeholder="Enter Age" required />
+            <input type="email" id="email" placeholder="Enter Email" required />
+            <button type="submit">Add Student</button>
+            <button type="button" onclick="window.location.href='dashboard.html'">Back</button>
+        </form>
+    </div>
+
+    <script>
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            alert("Please Login First!");
+            window.location.href = "login.html";
+        }
+
+        document.getElementById("addForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const age = document.getElementById("age").value;
+            const email = document.getElementById("email").value;
+
+            const res = await fetch("/api/students", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": token
+                },
+                body: JSON.stringify({ name, age, email })
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                alert("Student Added!");
+                window.location.href = "dashboard.html";
+            } else {
+                alert(data.error || "Failed to Add Student!");
+            }
+        });
+    </script>
+
+</body>
+</html>

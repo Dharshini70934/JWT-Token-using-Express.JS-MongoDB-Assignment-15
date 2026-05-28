@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Student Dashboard</h2>
+        <button onclick="window.location.href='add.html'">Add Student</button>
+        <button onclick="logout()">Logout</button>
+
+        <table id="studentTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="studentBody">
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            alert("Please Login First!");
+            window.location.href = "login.html";
+        }
+
+        async function loadStudents() {
+            const res = await fetch("/api/students", {
+                headers: { "Authorization": token }
+            });
+
+            const students = await res.json();
+            const tbody = document.getElementById("studentBody");
+            tbody.innerHTML = "";
+
+            students.forEach(student => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${student.name}</td>
+                        <td>${student.age}</td>
+                        <td>${student.email}</td>
+                        <td>
+                            <button onclick="editStudent('${student._id}')">Edit</button>
+                            <button onclick="deleteStudent('${student._id}')">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        async function deleteStudent(id) {
+            if (!confirm("Are you sure you want to delete?")) return;
+
+            await fetch(`/api/students/${id}`, {
+                method: "DELETE",
+                headers: { "Authorization": token }
+            });
+
+            alert("Student Deleted!");
+            loadStudents();
+        }
+
+        function editStudent(id) {
+            window.location.href = `edit.html?id=${id}`;
+        }
+
+        function logout() {
+            localStorage.removeItem("token");
+            window.location.href = "login.html";
+        }
+
+        loadStudents();
+    </script>
+
+</body>
+</html>

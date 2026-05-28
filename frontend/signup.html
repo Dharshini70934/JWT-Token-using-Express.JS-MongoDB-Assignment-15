@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .error {
+            color: red;
+            font-size: 12px;
+            text-align: left;
+            margin: 2px 0 6px 0;
+        }
+        .success {
+            color: green;
+            font-size: 12px;
+            text-align: left;
+            margin: 2px 0 6px 0;
+        }
+        input.invalid {
+            border-color: red;
+        }
+        input.valid {
+            border-color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Register</h2>
+        <form id="signupForm">
+
+            <input type="text" id="name" placeholder="Enter Name" />
+            <div id="nameError" class="error"></div>
+
+            <input type="email" id="email" placeholder="Enter Email" />
+            <div id="emailError" class="error"></div>
+
+            <input type="password" id="password" placeholder="Enter Password (min 6 chars)" />
+            <div id="passwordError" class="error"></div>
+
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" />
+            <div id="confirmError" class="error"></div>
+
+            <button type="submit">Register</button>
+        </form>
+        <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+
+    <script>
+        // Name validation — only letters and spaces
+        document.getElementById("name").addEventListener("input", () => {
+            const name = document.getElementById("name").value.trim();
+            const nameError = document.getElementById("nameError");
+            const nameInput = document.getElementById("name");
+
+            if (name === "") {
+                nameError.textContent = "Name is required!";
+                nameInput.classList.add("invalid");
+                nameInput.classList.remove("valid");
+            } else if (!/^[a-zA-Z\s]+$/.test(name)) {
+                nameError.textContent = "Name must contain only letters!";
+                nameInput.classList.add("invalid");
+                nameInput.classList.remove("valid");
+            } else {
+                nameError.textContent = "";
+                nameInput.classList.add("valid");
+                nameInput.classList.remove("invalid");
+            }
+        });
+
+        // Email validation
+        document.getElementById("email").addEventListener("input", () => {
+            const email = document.getElementById("email").value.trim();
+            const emailError = document.getElementById("emailError");
+            const emailInput = document.getElementById("email");
+
+            if (email === "") {
+                emailError.textContent = "Email is required!";
+                emailInput.classList.add("invalid");
+                emailInput.classList.remove("valid");
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                emailError.textContent = "Enter a valid email (abc@gmail.com)!";
+                emailInput.classList.add("invalid");
+                emailInput.classList.remove("valid");
+            } else {
+                emailError.textContent = "";
+                emailInput.classList.add("valid");
+                emailInput.classList.remove("invalid");
+            }
+        });
+
+        // Password validation — min 6 chars, uppercase, lowercase, number
+        document.getElementById("password").addEventListener("input", () => {
+            const password = document.getElementById("password").value;
+            const passwordError = document.getElementById("passwordError");
+            const passwordInput = document.getElementById("password");
+
+            if (password === "") {
+                passwordError.textContent = "Password is required!";
+                passwordInput.classList.add("invalid");
+                passwordInput.classList.remove("valid");
+            } else if (password.length < 6) {
+                passwordError.textContent = "Password must be at least 6 characters!";
+                passwordInput.classList.add("invalid");
+                passwordInput.classList.remove("valid");
+            } else if (!/[A-Z]/.test(password)) {
+                passwordError.textContent = "Password must have at least one uppercase letter!";
+                passwordInput.classList.add("invalid");
+                passwordInput.classList.remove("valid");
+            } else if (!/[a-z]/.test(password)) {
+                passwordError.textContent = "Password must have at least one lowercase letter!";
+                passwordInput.classList.add("invalid");
+                passwordInput.classList.remove("valid");
+            } else if (!/[0-9]/.test(password)) {
+                passwordError.textContent = "Password must have at least one number!";
+                passwordInput.classList.add("invalid");
+                passwordInput.classList.remove("valid");
+            } else {
+                passwordError.textContent = "";
+                passwordInput.classList.add("valid");
+                passwordInput.classList.remove("invalid");
+            }
+        });
+
+        // Confirm password validation
+        document.getElementById("confirmPassword").addEventListener("input", () => {
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const confirmError = document.getElementById("confirmError");
+            const confirmInput = document.getElementById("confirmPassword");
+
+            if (confirmPassword === "") {
+                confirmError.textContent = "Please confirm your password!";
+                confirmInput.classList.add("invalid");
+                confirmInput.classList.remove("valid");
+            } else if (password !== confirmPassword) {
+                confirmError.textContent = "Passwords do not match!";
+                confirmInput.classList.add("invalid");
+                confirmInput.classList.remove("valid");
+            } else {
+                confirmError.textContent = "Passwords match! ✓";
+                confirmError.classList.add("success");
+                confirmInput.classList.add("valid");
+                confirmInput.classList.remove("invalid");
+            }
+        });
+
+        // Form submit
+        document.getElementById("signupForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            // Final check before submitting
+            if (!name) {
+                document.getElementById("nameError").textContent = "Name is required!";
+                return;
+            }
+            if (!/^[a-zA-Z\s]+$/.test(name)) {
+                document.getElementById("nameError").textContent = "Name must contain only letters!";
+                return;
+            }
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                document.getElementById("emailError").textContent = "Enter a valid email!";
+                return;
+            }
+            if (password.length < 6) {
+                document.getElementById("passwordError").textContent = "Password must be at least 6 characters!";
+                return;
+            }
+            if (!/[A-Z]/.test(password) || !/[a-z]/.test(password) || !/[0-9]/.test(password)) {
+                document.getElementById("passwordError").textContent = "Password must have uppercase, lowercase and number!";
+                return;
+            }
+            if (password !== confirmPassword) {
+                document.getElementById("confirmError").textContent = "Passwords do not match!";
+                return;
+            }
+
+            const res = await fetch("/api/auth/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, password })
+            });
+
+            const data = await res.json();
+
+            if (res.ok) {
+                alert("Registered Successfully!");
+                window.location.href = "login.html";
+            } else {
+                alert(data.error || "Registration Failed!");
+            }
+        });
+    </script>
+
+</body>
+</html>
